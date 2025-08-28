@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CGPA Calculator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      margin-top: 40px;
+      background: linear-gradient(135deg, #f5f1e6, #e3d5ca);
+      color: #3b2f2f;
+    }
+    h1 {
+      color: #5a3d2b;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    label {
+      font-size: 16px;
+      margin: 10px 0;
+      display: inline-block;
+      color: #3e2f2f;
+    }
+    input {
+      margin: 5px;
+      padding: 10px;
+      width: 120px;
+      border: 2px solid #a68a64;
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s;
+      background-color: #fffdf8;
+    }
+    input:focus {
+      border-color: #8c6f47;
+      box-shadow: 0px 0px 8px rgba(166, 138, 100, 0.5);
+    }
+    button {
+      margin: 8px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    #goBtn {
+      background-color: #6b705c; /* muted olive green */
+      color: white;
+    }
+    #goBtn:hover {
+      background-color: #556050;
+    }
+    #clearBtn {
+      background-color: #cb997e; /* warm earthy orange */
+      color: white;
+    }
+    #clearBtn:hover {
+      background-color: #a47148;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2e2a2a;
+      background: #fdf6ec;
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    }
+    .input-box {
+      background: #faf4ed;
+      padding: 12px;
+      margin: 10px auto;
+      border-radius: 10px;
+      width: fit-content;
+      box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+      border: 1px solid #d6ccc2;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 CGPA Calculator</h1>
+  <div class="input-box">
+    <label>Total Semesters: <input type="number" id="semCount" min="1" /></label>
+  </div>
+  <div id="gradeInputs"></div>
+  <button id="goBtn">GO</button>
+  <button id="clearBtn">Clear</button>
+  <h2 id="result"></h2>
+
+  <script>
+    const semCountInput = document.getElementById('semCount');
+    const gradeInputsDiv = document.getElementById('gradeInputs');
+    const goBtn = document.getElementById('goBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const resultH2 = document.getElementById('result');
+
+    semCountInput.addEventListener('change', () => {
+      const count = parseInt(semCountInput.value) || 0;
+      gradeInputsDiv.innerHTML = '';
+      for (let i = 1; i <= count; i++) {
+        gradeInputsDiv.innerHTML += `
+          <div class="input-box">
+            <label>Semester ${i} GPA: 
+              <input type="number" min="0" max="4" step="0.01" class="semGpa" />
+            </label>
+          </div>`;
+      }
+    });
+
+    goBtn.addEventListener('click', () => {
+      const gpaInputs = document.querySelectorAll('.semGpa');
+      let sum = 0, validCount = 0;
+      gpaInputs.forEach(input => {
+        const val = parseFloat(input.value);
+        if (!isNaN(val)) {
+          sum += val;
+          validCount++;
+        }
+      });
+      if (validCount > 0) {
+        const cgpa = (sum / validCount).toFixed(2);
+        resultH2.textContent = `Your CGPA is ${cgpa}`;
+      } else {
+        resultH2.textContent = `⚠️ Please enter GPA values!`;
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      semCountInput.value = '';
+      gradeInputsDiv.innerHTML = '';
+      resultH2.textContent = '';
+    });
+  </script>
+</body>
+</html>
